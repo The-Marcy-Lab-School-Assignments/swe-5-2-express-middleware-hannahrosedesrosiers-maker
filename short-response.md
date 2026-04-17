@@ -11,6 +11,7 @@ Your responses will each be evaluated out of 6 points. You can earn 3 points for
 Express is described as a framework that "wraps" `node:http`. What does that mean? Compare how you would handle a `GET /api/users` request in `node:http` versus in Express. What does Express do for you automatically that you had to write manually with `node:http`?
 
 **Your answer here**:
+ In `node:http`, you have to manually check the request URL and method and then handle the response yourself. In Express, you can just write app.get('/api/users', ) and it handles all that logic for you.
 
 ---
 
@@ -19,6 +20,7 @@ Express is described as a framework that "wraps" `node:http`. What does that mea
 What are **controllers** and **middleware** in Express? What are each responsible for and how do they work together to handle incoming requests?
 
 **Your answer here**:
+Controllers are the functions that handle requests and can send back responses, wether thats returnng requested data or sending errors. Middleware arer the functions that run before the controllers. Middleware uses `next()` to pass the requests down to the next controllers. Middlware checks the requests then controllers fullfill the requests.
 
 ---
 
@@ -27,6 +29,7 @@ What are **controllers** and **middleware** in Express? What are each responsibl
 How are **query strings** and **route parameters** similar? How are they different? In your answer, provide an example of when you would use each.
 
 **Your answer here**:
+Query strings and route parameters both give extra data in the URL. Query strings come after a `?` while route parameters are pat of the path. route parameters are used when you want to get one specific resource while query strings are used for filtering.
 
 ---
 
