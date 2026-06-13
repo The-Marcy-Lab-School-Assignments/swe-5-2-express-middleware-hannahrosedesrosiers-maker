@@ -18,37 +18,35 @@ const quotes = [
   { id: 10, author: 'Leonardo da Vinci', topic: 'art', text: 'Simplicity is the ultimate sophistication.' },
 ];
 
-// TODO: Define middleware here
 const logRoutes = (req, res, next) => {
   console.log(`${req.method} ${req.originalUrl} [${new Date().toISOString()}]`);
   next();
 };
 
-
 app.use(logRoutes);
 app.use(express.static(path.join(__dirname, '../frontend')));
 
-app.get('/api/quotes', (req, res) => {
+const getQuotes = (req, res) => {
   const { topic } = req.query;
   const filteredQuotes = topic ? quotes.filter(q => q.topic === topic) : quotes;
   res.json(filteredQuotes);
-});
+};
 
-app.get('/api/quotes/:id', (req, res) => {
+const getQuoteById = (req, res) => {
   const quote = quotes.find(q => q.id === parseInt(req.params.id));
   if (!quote) {
     return res.status(404).json({ error: `No quote with id ${req.params.id}` });
   }
   res.json(quote);
-});
+};
 
-// TODO: Add a catch-all fallback that responds with 404 and { error: 'Not found: <url>' }
-// Use app.use() and place it after all other routes
-
-app.use((req, res) => {
+const handleNotFound = (req, res) => {
   res.status(404).json({ error: `Not found: ${req.originalUrl}` });
-});
+};
 
+app.get('/api/quotes', getQuotes);
+app.get('/api/quotes/:id', getQuoteById);
+app.use(handleNotFound);
 
 app.listen(port, () => {
   console.log(`Server listening on http://localhost:${port}`);
