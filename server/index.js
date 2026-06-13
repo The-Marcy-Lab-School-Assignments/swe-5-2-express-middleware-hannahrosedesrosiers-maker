@@ -18,38 +18,35 @@ const quotes = [
   { id: 10, author: 'Leonardo da Vinci', topic: 'art', text: 'Simplicity is the ultimate sophistication.' },
 ];
 
-// TODO: Define middleware here
+const logRoutes = (req, res, next) => {
+  console.log(`${req.method} ${req.originalUrl} [${new Date().toISOString()}]`);
+  next();
+};
 
-// 1. logRoutes — logs the HTTP method, URL, and timestamp for every request, then calls next()
+app.use(logRoutes);
+app.use(express.static(path.join(__dirname, '../frontend')));
 
-// 2. express.static() — generates middleware that serves files from the frontend/ folder
-//    Use path.join(__dirname, '../frontend') to construct the absolute path
+const getQuotes = (req, res) => {
+  const { topic } = req.query;
+  const filteredQuotes = topic ? quotes.filter(q => q.topic === topic) : quotes;
+  res.json(filteredQuotes);
+};
 
-// TODO: Register middleware with app.use() before the controllers
+const getQuoteById = (req, res) => {
+  const quote = quotes.find(q => q.id === parseInt(req.params.id));
+  if (!quote) {
+    return res.status(404).json({ error: `No quote with id ${req.params.id}` });
+  }
+  res.json(quote);
+};
 
+const handleNotFound = (req, res) => {
+  res.status(404).json({ error: `Not found: ${req.originalUrl}` });
+};
 
-
-// TODO: Define controllers here
-
-// listQuotes — sends all quotes as JSON
-//   If the request includes a ?topic= query string, send only quotes with a matching topic
-
-// getQuote — sends a single quote whose id matches req.params.id
-//   If no matching quote is found, respond with 404 and { error: 'No quote with id <id>' }
-
-
-
-// TODO: Register endpoints here
-
-// GET /api/quotes
-// GET /api/quotes/:id
-
-
-
-// TODO: Add a catch-all fallback that responds with 404 and { error: 'Not found: <url>' }
-// Use app.use() and place it after all other routes
-
-
+app.get('/api/quotes', getQuotes);
+app.get('/api/quotes/:id', getQuoteById);
+app.use(handleNotFound);
 
 app.listen(port, () => {
   console.log(`Server listening on http://localhost:${port}`);
